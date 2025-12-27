@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regulatory | Indian Home Loan Market Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-900: #0a0f1c;
+            --navy-800: #111827;
+            --navy-700: #1e293b;
+            --navy-600: #334155;
+            --slate-400: #94a3b8;
+            --slate-300: #cbd5e1;
+            --white: #ffffff;
+            --cyan-500: #06b6d4;
+            --cyan-400: #22d3ee;
+            --emerald-500: #10b981;
+            --emerald-400: #34d399;
+            --amber-500: #f59e0b;
+            --amber-400: #fbbf24;
+            --rose-500: #f43f5e;
+            --rose-400: #fb7185;
+            --violet-400: #a78bfa;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--navy-900);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 15, 28, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(244, 63, 94, 0.2);
+            padding: 0.75rem 2rem;
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1rem; }
+        .nav-brand span { color: var(--rose-400); }
+        .nav-tabs { display: flex; gap: 0.25rem; }
+
+        .nav-tab {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--slate-400);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .nav-tab:hover { color: var(--white); background: rgba(255, 255, 255, 0.05); }
+        .nav-tab.active { color: var(--rose-400); background: rgba(244, 63, 94, 0.1); }
+
+        .nav-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--slate-400); }
+
+        .main { padding-top: 60px; }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.12) 0%, rgba(10, 15, 28, 0.98) 60%);
+            border-bottom: 1px solid rgba(244, 63, 94, 0.15);
+            padding: 2rem 2rem;
+        }
+
+        .hero-inner { max-width: 1100px; margin: 0 auto; }
+
+        .hero-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--rose-400);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-title .gradient {
+            background: linear-gradient(135deg, var(--rose-400), var(--amber-400));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle { font-size: 0.95rem; color: var(--slate-300); max-width: 700px; }
+
+        .section {
+            padding: 2rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--rose-400);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.4rem;
+        }
+
+        .section-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-divider {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--navy-600), transparent);
+        }
+
+        /* Timeline */
+        .timeline { position: relative; margin-bottom: 2rem; }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--navy-600);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            padding-bottom: 1.5rem;
+        }
+
+        .timeline-item:last-child { padding-bottom: 0; }
+
+        .timeline-dot {
+            position: absolute;
+            left: 16px;
+            top: 4px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 3px solid var(--navy-900);
+        }
+
+        .timeline-dot.active { background: var(--rose-500); box-shadow: 0 0 12px rgba(244, 63, 94, 0.5); }
+        .timeline-dot.pending { background: var(--amber-500); }
+        .timeline-dot.future { background: var(--navy-600); }
+
+        .timeline-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--rose-400);
+            margin-bottom: 0.35rem;
+        }
+
+        .timeline-item.pending .timeline-date { color: var(--amber-400); }
+
+        .timeline-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content {
+            background: var(--navy-800);
+            border: 1px solid var(--navy-600);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .timeline-text { font-size: 0.85rem; color: var(--slate-300); margin-bottom: 0.75rem; }
+
+        .timeline-impact {
+            background: rgba(244, 63, 94, 0.1);
+            border-radius: 6px;
+            padding: 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        .timeline-impact.positive {
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .timeline-impact strong { color: var(--white); }
+
+        /* Regulatory Grid */
+        .reg-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .reg-card {
+            background: var(--navy-800);
+            border: 1px solid var(--navy-600);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .reg-card.tailwind { border-top: 3px solid var(--emerald-500); }
+        .reg-card.headwind { border-top: 3px solid var(--rose-500); }
+
+        .reg-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--navy-600);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .reg-icon { font-size: 1.25rem; }
+        .reg-title { font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 600; }
+
+        .reg-body { padding: 1.25rem; }
+
+        .reg-list { list-style: none; }
+
+        .reg-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.25rem;
+            position: relative;
+            font-size: 0.85rem;
+            color: var(--slate-300);
+            border-bottom: 1px solid var(--navy-700);
+        }
+
+        .reg-list li:last-child { border-bottom: none; }
+
+        .reg-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--slate-400);
+        }
+
+        .reg-card.tailwind .reg-list li::before { color: var(--emerald-400); }
+        .reg-card.headwind .reg-list li::before { color: var(--rose-400); }
+
+        /* Tech Stats */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-card {
+            background: var(--navy-800);
+            border: 1px solid var(--navy-600);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .tech-value {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--cyan-400);
+            margin-bottom: 0.25rem;
+        }
+
+        .tech-label { font-size: 0.8rem; color: var(--slate-400); }
+        .tech-sub { font-size: 0.7rem; color: var(--slate-400); margin-top: 0.25rem; }
+
+        /* Timing Trap */
+        .trap-box {
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.1), rgba(245, 158, 11, 0.1));
+            border: 2px solid var(--rose-500);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .trap-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--rose-400);
+            margin-bottom: 1rem;
+        }
+
+        .trap-flow {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .trap-step {
+            background: var(--navy-800);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .trap-step.danger { border-left: 3px solid var(--rose-500); }
+        .trap-step.warning { border-left: 3px solid var(--amber-500); }
+
+        .trap-arrow { color: var(--slate-400); font-size: 1.25rem; }
+
+        /* Insight Box */
+        .insight-box {
+            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            border-left: 4px solid var(--rose-500);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .insight-box.cyan {
+            background: rgba(6, 182, 212, 0.1);
+            border-color: rgba(6, 182, 212, 0.3);
+            border-left-color: var(--cyan-500);
+        }
+
+        .insight-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--rose-400);
+            margin-bottom: 0.5rem;
+        }
+
+        .insight-box.cyan .insight-title { color: var(--cyan-400); }
+
+        .insight-text { font-size: 0.9rem; color: var(--slate-300); }
+
+        .cta-section { display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; }
+
+        .cta-btn {
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .cta-btn.primary { background: var(--rose-500); color: var(--white); }
+        .cta-btn.primary:hover { background: var(--rose-400); }
+        .cta-btn.secondary { background: var(--navy-700); color: var(--white); }
+        .cta-btn.secondary:hover { background: var(--navy-600); }
+
+        .footer {
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--navy-700);
+        }
+
+        .footer-text { font-size: 0.75rem; color: var(--slate-400); }
+
+        @media (max-width: 1024px) {
+            .reg-grid { grid-template-columns: 1fr; }
+            .tech-grid { grid-template-columns: repeat(2, 1fr); }
+            .trap-flow { flex-direction: column; }
+            .trap-arrow { transform: rotate(90deg); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-tabs { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-inner">
+            <div class="nav-brand">Home Loan <span>Intelligence</span></div>
+            <div class="nav-tabs">
+                <a href="homeloan-page1-verdict.html" class="nav-tab">Verdict</a>
+                <a href="homeloan-page2-market.html" class="nav-tab">Market</a>
+                <a href="homeloan-page3-economics.html" class="nav-tab">Economics</a>
+                <a href="homeloan-page4-regulatory.html" class="nav-tab active">Regulatory</a>
+                <a href="homeloan-page5-strategy.html" class="nav-tab">Strategy</a>
+            </div>
+            <div class="nav-meta">December 2025 • Page 4/5</div>
+        </div>
+    </nav>
+
+    <main class="main">
+        <section class="hero">
+            <div class="hero-inner">
+                <div class="hero-label">Part III: Regulatory & Technology</div>
+                <h1 class="hero-title">The <span class="gradient">November 2025 Inflection</span></h1>
+                <p class="hero-subtitle">Two simultaneous regulatory changes fundamentally altered competitive dynamics—aggregator revenue model eliminated while bank partnerships gained 10x leverage.</p>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="section">
+            <div class="section-label">Regulatory Timeline</div>
+            <h2 class="section-title">Critical Regulatory Events (2025-2026)</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot active"></div>
+                    <div class="timeline-date">NOVEMBER 1, 2025 — NOW EFFECTIVE</div>
+                    <h3 class="timeline-title">Neutral Display Mandate</h3>
+                    <div class="timeline-content">
+                        <p class="timeline-text">
+                            Platform aggregators CANNOT prioritize lenders, bias rankings, or monetize placement. 
+                            Must show ALL matching offers alphabetically or by objective criteria (rate, tenure, EMI).
+                        </p>
+                        <div class="timeline-impact">
+                            <strong>Impact:</strong> 50-70% of aggregator revenue stream eliminated overnight. 
+                            Paisabazaar credit revenue already <strong>-22% YoY</strong> (Q2 FY26).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item pending">
+                    <div class="timeline-dot pending"></div>
+                    <div class="timeline-date">JANUARY 1, 2026 — IMMINENT</div>
+                    <h3 class="timeline-title">Co-Lending Framework Expansion</h3>
+                    <div class="timeline-content">
+                        <p class="timeline-text">
+                            Banks can partner with NBFCs with only <strong>10% retention</strong> (down from 20%) = 10x capital leverage.
+                            All regulated entities eligible, all sectors (not just PSL).
+                        </p>
+                        <div class="timeline-impact positive">
+                            <strong>Impact:</strong> Banks + NBFCs capture B2B2C partnership benefits directly, 
+                            excluding aggregator intermediation. Target ₹4 trillion AUM by 2030.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot future"></div>
+                    <div class="timeline-date">Q1-Q2 2026</div>
+                    <h3 class="timeline-title">Strategic Decision Window</h3>
+                    <div class="timeline-content">
+                        <p class="timeline-text">
+                            Aggregators have 3-6 months to pivot before irreversible decline. 
+                            Options: obtain NBFC license, pivot to embedded finance, exit home loans, or face death spiral.
+                        </p>
+                        <div class="timeline-impact">
+                            <strong>Signals to Watch:</strong> Paisabazaar credit revenue &gt;30% decline confirms model collapse. 
+                            BankBazaar M&A advisor signals distressed exit imminent.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="section">
+            <div class="section-label">Impact Analysis</div>
+            <h2 class="section-title">Regulatory Divergence: B2C vs B2B2C</h2>
+
+            <div class="reg-grid">
+                <div class="reg-card tailwind">
+                    <div class="reg-header">
+                        <span class="reg-icon">🔼</span>
+                        <span class="reg-title">B2C Direct Lenders (Tailwinds)</span>
+                    </div>
+                    <div class="reg-body">
+                        <ul class="reg-list">
+                            <li>Neutral Display doesn't affect B2C (control own channels)</li>
+                            <li>Co-Lending creates 10x leverage opportunity</li>
+                            <li>Aggregator displacement = capture more customers</li>
+                            <li>PSL limit expansion (₹50L in metros)</li>
+                            <li>Digital transformation investments paying off</li>
+                            <li>Account Aggregator enables instant verification</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="reg-card headwind">
+                    <div class="reg-header">
+                        <span class="reg-icon">🔽</span>
+                        <span class="reg-title">B2B2C Aggregators (Headwinds)</span>
+                    </div>
+                    <div class="reg-body">
+                        <ul class="reg-list">
+                            <li>Revenue model eliminated (placement fees illegal)</li>
+                            <li>Must display ALL offers without bias</li>
+                            <li>Excluded from co-lending partnerships</li>
+                            <li>Technology value commoditized (Account Aggregator)</li>
+                            <li>Cannot charge borrowers (RBI prohibition)</li>
+                            <li>Zero regulatory sandboxes or aggregator support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trap-box">
+                <div class="trap-title">⚠️ The Timing Trap</div>
+                <div class="trap-flow">
+                    <div class="trap-step danger">Nov 1, 2025: Revenue model eliminated</div>
+                    <span class="trap-arrow">→</span>
+                    <div class="trap-step warning">Aggregators: Revenue -22%, must find alternative</div>
+                    <span class="trap-arrow">→</span>
+                    <div class="trap-step danger">Jan 1, 2026: Co-lending creates bank-NBFC alternative</div>
+                    <span class="trap-arrow">→</span>
+                    <div class="trap-step warning">Banks/NBFCs: Superior option without aggregators</div>
+                    <span class="trap-arrow">→</span>
+                    <div class="trap-step danger">Result: Squeezed from BOTH sides</div>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <div class="insight-title">🏛️ RBI's Regulatory Engineering</div>
+                <p class="insight-text">
+                    RBI chose to <strong>strengthen B2C models</strong> (co-lending, PSL support, digital transformation encouragement) 
+                    and <strong>weaken intermediaries</strong> (87 apps blocked, DLG restrictions, neutral display mandate). 
+                    This is policy choice, not market evolution. Aggregators are fighting against regulatory gravity.
+                </p>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="section">
+            <div class="section-label">Technology Dynamics</div>
+            <h2 class="section-title">Digital Transformation: Banks Closed the Gap</h2>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-value">59%</div>
+                    <div class="tech-label">Digital Banking Maturity</div>
+                    <div class="tech-sub">Up from 43% in 2020</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-value">+20pp</div>
+                    <div class="tech-label">Above Global Average</div>
+                    <div class="tech-sub">India now leads globally</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-value">223M</div>
+                    <div class="tech-label">Account Aggregator Users</div>
+                    <div class="tech-sub">30% of adult population</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-value">100M</div>
+                    <div class="tech-label">SBI YONO Users</div>
+                    <div class="tech-sub">Targeting 200M by 2026</div>
+                </div>
+            </div>
+
+            <div class="insight-box cyan">
+                <div class="insight-title">💡 Technology No Longer a Differentiator</div>
+                <p class="insight-text">
+                    Indian banks closed the digital gap with fintechs/aggregators. Technology is now table stakes, not competitive advantage.
+                    Account Aggregator commoditized data aggregation—every lender can access instant verified data directly.
+                    Aggregators' "we're faster/better tech" value proposition <strong>eliminated</strong>.
+                </p>
+            </div>
+
+            <div class="cta-section">
+                <a href="homeloan-page5-strategy.html" class="cta-btn primary">Strategic Recommendations →</a>
+                <a href="homeloan-page3-economics.html" class="cta-btn secondary">← Economics</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-text">Indian Home Loan Market Intelligence • <strong>Regulatory & Technology</strong> • December 2025 • Page 4 of 5</p>
+    </footer>
+</body>
+</html>

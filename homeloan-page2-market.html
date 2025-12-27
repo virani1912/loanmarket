@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Structure | Indian Home Loan Market Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-900: #0a0f1c;
+            --navy-800: #111827;
+            --navy-700: #1e293b;
+            --navy-600: #334155;
+            --slate-400: #94a3b8;
+            --slate-300: #cbd5e1;
+            --white: #ffffff;
+            --cyan-500: #06b6d4;
+            --cyan-400: #22d3ee;
+            --emerald-500: #10b981;
+            --emerald-400: #34d399;
+            --amber-500: #f59e0b;
+            --amber-400: #fbbf24;
+            --rose-500: #f43f5e;
+            --rose-400: #fb7185;
+            --violet-500: #8b5cf6;
+            --violet-400: #a78bfa;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--navy-900);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 15, 28, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            padding: 0.75rem 2rem;
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1rem; }
+        .nav-brand span { color: var(--violet-400); }
+        .nav-tabs { display: flex; gap: 0.25rem; }
+
+        .nav-tab {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--slate-400);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .nav-tab:hover { color: var(--white); background: rgba(255, 255, 255, 0.05); }
+        .nav-tab.active { color: var(--violet-400); background: rgba(139, 92, 246, 0.1); }
+
+        .nav-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--slate-400); }
+
+        .main { padding-top: 60px; }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.12) 0%, rgba(10, 15, 28, 0.98) 60%);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+            padding: 2rem 2rem;
+        }
+
+        .hero-inner { max-width: 1100px; margin: 0 auto; }
+
+        .hero-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--violet-400);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-title .gradient {
+            background: linear-gradient(135deg, var(--violet-400), var(--cyan-400));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle { font-size: 0.95rem; color: var(--slate-300); max-width: 700px; }
+
+        .section {
+            padding: 2rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--violet-400);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.4rem;
+        }
+
+        .section-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-divider {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--navy-600), transparent);
+        }
+
+        /* Lender Distribution Table */
+        .data-card {
+            background: var(--navy-800);
+            border: 1px solid var(--navy-600);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .data-header {
+            padding: 1rem 1.25rem;
+            background: rgba(139, 92, 246, 0.08);
+            border-bottom: 1px solid var(--navy-600);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .data-title { font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 600; }
+        .data-source { font-size: 0.7rem; color: var(--slate-400); }
+
+        .data-table { width: 100%; border-collapse: collapse; }
+
+        .data-table th {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            background: var(--navy-700);
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--slate-400);
+            text-transform: uppercase;
+        }
+
+        .data-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--navy-700);
+            font-size: 0.85rem;
+        }
+
+        .data-table tr:last-child td { border-bottom: none; }
+
+        .share-bar {
+            height: 8px;
+            background: var(--navy-600);
+            border-radius: 4px;
+            overflow: hidden;
+            min-width: 80px;
+        }
+
+        .share-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .share-fill.emerald { background: var(--emerald-400); }
+        .share-fill.violet { background: var(--violet-400); }
+        .share-fill.amber { background: var(--amber-400); }
+        .share-fill.cyan { background: var(--cyan-400); }
+        .share-fill.rose { background: var(--rose-400); }
+
+        .trend-up { color: var(--emerald-400); }
+        .trend-down { color: var(--rose-400); }
+        .trend-stable { color: var(--slate-300); }
+
+        /* Top Players Grid */
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .player-card {
+            background: var(--navy-800);
+            border: 1px solid var(--navy-600);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .player-card.leader { border-color: var(--emerald-500); }
+
+        .player-rank {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--violet-400);
+            margin-bottom: 0.35rem;
+        }
+
+        .player-name {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .player-stats { display: flex; gap: 1.5rem; margin-bottom: 0.75rem; }
+
+        .player-stat-item { display: flex; flex-direction: column; gap: 0.15rem; }
+
+        .player-stat-value {
+            font-family: 'Sora', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--cyan-400);
+        }
+
+        .player-stat-label { font-size: 0.7rem; color: var(--slate-400); }
+
+        .player-note {
+            font-size: 0.8rem;
+            color: var(--slate-400);
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--navy-600);
+        }
+
+        /* Aggregator Failure Section */
+        .failure-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .failure-card {
+            background: var(--navy-800);
+            border: 1px solid var(--navy-600);
+            border-radius: 12px;
+            padding: 1.25rem;
+            border-top: 3px solid var(--rose-500);
+        }
+
+        .failure-name {
+            font-family: 'Sora', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .failure-stats { margin-bottom: 0.75rem; }
+
+        .failure-stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.35rem 0;
+            border-bottom: 1px solid var(--navy-700);
+            font-size: 0.8rem;
+        }
+
+        .failure-stat:last-child { border-bottom: none; }
+        .failure-stat-label { color: var(--slate-400); }
+        .failure-stat-value { font-weight: 600; }
+        .failure-stat-value.rose { color: var(--rose-400); }
+
+        .failure-verdict {
+            background: rgba(244, 63, 94, 0.1);
+            border-radius: 6px;
+            padding: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--rose-400);
+            text-align: center;
+        }
+
+        /* Comparison Box */
+        .comparison-box {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(244, 63, 94, 0.08));
+            border: 1px solid var(--navy-600);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .comparison-side { text-align: center; }
+
+        .comparison-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--slate-400);
+            text-transform: uppercase;
+            margin-bottom: 0.35rem;
+        }
+
+        .comparison-value {
+            font-family: 'Sora', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .comparison-value.emerald { color: var(--emerald-400); }
+        .comparison-value.rose { color: var(--rose-400); }
+
+        .comparison-desc { font-size: 0.8rem; color: var(--slate-300); margin-top: 0.25rem; }
+
+        .comparison-vs {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--slate-400);
+        }
+
+        /* Insight Box */
+        .insight-box {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-left: 4px solid var(--violet-500);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .insight-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--violet-400);
+            margin-bottom: 0.5rem;
+        }
+
+        .insight-text { font-size: 0.9rem; color: var(--slate-300); }
+
+        .cta-section { display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; }
+
+        .cta-btn {
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .cta-btn.primary { background: var(--violet-500); color: var(--white); }
+        .cta-btn.primary:hover { background: var(--violet-400); }
+        .cta-btn.secondary { background: var(--navy-700); color: var(--white); }
+        .cta-btn.secondary:hover { background: var(--navy-600); }
+
+        .footer {
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--navy-700);
+        }
+
+        .footer-text { font-size: 0.75rem; color: var(--slate-400); }
+
+        @media (max-width: 1024px) {
+            .players-grid { grid-template-columns: 1fr; }
+            .failure-grid { grid-template-columns: 1fr; }
+            .comparison-box { grid-template-columns: 1fr; text-align: center; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-tabs { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-inner">
+            <div class="nav-brand">Home Loan <span>Intelligence</span></div>
+            <div class="nav-tabs">
+                <a href="homeloan-page1-verdict.html" class="nav-tab">Verdict</a>
+                <a href="homeloan-page2-market.html" class="nav-tab active">Market</a>
+                <a href="homeloan-page3-economics.html" class="nav-tab">Economics</a>
+                <a href="homeloan-page4-regulatory.html" class="nav-tab">Regulatory</a>
+                <a href="homeloan-page5-strategy.html" class="nav-tab">Strategy</a>
+            </div>
+            <div class="nav-meta">December 2025 • Page 2/5</div>
+        </div>
+    </nav>
+
+    <main class="main">
+        <section class="hero">
+            <div class="hero-inner">
+                <div class="hero-label">Part I: Market Foundation</div>
+                <h1 class="hero-title">Market Structure & <span class="gradient">Key Players</span></h1>
+                <p class="hero-subtitle">Official distribution by lender type, top player analysis, and the decade-long aggregator failure documented.</p>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="section">
+            <div class="section-label">Official Data (March 2025)</div>
+            <h2 class="section-title">Outstanding Portfolio Distribution by Lender Type</h2>
+
+            <div class="data-card">
+                <div class="data-header">
+                    <span class="data-title">Market Structure Breakdown</span>
+                    <span class="data-source">Source: National Housing Bank "Trends & Progress 2024"</span>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Lender Category</th>
+                            <th>Market Share</th>
+                            <th>Portfolio</th>
+                            <th>YoY Growth</th>
+                            <th>Trajectory</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Public Sector Banks</strong></td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <span>44.11%</span>
+                                    <div class="share-bar"><div class="share-fill emerald" style="width: 88%;"></div></div>
+                                </div>
+                            </td>
+                            <td>₹15.91L Cr</td>
+                            <td class="trend-up">+15.27%</td>
+                            <td class="trend-up">🔼 GAINING</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Private Sector Banks</strong></td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <span>35.97%</span>
+                                    <div class="share-bar"><div class="share-fill violet" style="width: 72%;"></div></div>
+                                </div>
+                            </td>
+                            <td>₹12.98L Cr</td>
+                            <td class="trend-stable">+7.17%</td>
+                            <td class="trend-down">🔽 LOSING</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Housing Finance Cos</strong></td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <span>18.60%</span>
+                                    <div class="share-bar"><div class="share-fill amber" style="width: 37%;"></div></div>
+                                </div>
+                            </td>
+                            <td>₹6.72L Cr</td>
+                            <td class="trend-up">+12.73%</td>
+                            <td class="trend-stable">→ STABLE</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Regional Rural Banks</strong></td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <span>1.28%</span>
+                                    <div class="share-bar"><div class="share-fill cyan" style="width: 3%;"></div></div>
+                                </div>
+                            </td>
+                            <td>₹0.46L Cr</td>
+                            <td class="trend-stable">Minor</td>
+                            <td class="trend-stable">→ STABLE</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Digital/Platform Aggregators</strong></td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <span>&lt;1%</span>
+                                    <div class="share-bar"><div class="share-fill rose" style="width: 2%;"></div></div>
+                                </div>
+                            </td>
+                            <td>₹0.2-0.3L Cr</td>
+                            <td class="trend-down">Declining</td>
+                            <td class="trend-down">🔽 FAILING</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="section">
+            <div class="section-label">Market Leaders</div>
+            <h2 class="section-title">Top Players by Outstanding Portfolio</h2>
+
+            <div class="players-grid">
+                <div class="player-card leader">
+                    <div class="player-rank">#1 MARKET LEADER</div>
+                    <div class="player-name">State Bank of India</div>
+                    <div class="player-stats">
+                        <div class="player-stat-item">
+                            <span class="player-stat-value">₹8.51L Cr</span>
+                            <span class="player-stat-label">Portfolio</span>
+                        </div>
+                        <div class="player-stat-item">
+                            <span class="player-stat-value">22-24%</span>
+                            <span class="player-stat-label">Market Share</span>
+                        </div>
+                        <div class="player-stat-item">
+                            <span class="player-stat-value" style="color: var(--emerald-400);">+15%</span>
+                            <span class="player-stat-label">YoY Growth</span>
+                        </div>
+                    </div>
+                    <div class="player-note">22,937 branches • 7.35-7.50% rates • Reclaimed #1 in June 2025</div>
+                </div>
+                <div class="player-card">
+                    <div class="player-rank">#2 LEGACY LEADER</div>
+                    <div class="player-name">HDFC Bank</div>
+                    <div class="player-stats">
+                        <div class="player-stat-item">
+                            <span class="player-stat-value">₹8.43L Cr</span>
+                            <span class="player-stat-label">Portfolio</span>
+                        </div>
+                        <div class="player-stat-item">
+                            <span class="player-stat-value">21-23%</span>
+                            <span class="player-stat-label">Market Share</span>
+                        </div>
+                        <div class="player-stat-item">
+                            <span class="player-stat-value" style="color: var(--amber-400);">+7%</span>
+                            <span class="player-stat-label">YoY Growth</span>
+                        </div>
+                    </div>
+                    <div class="player-note">Post-merger integration • 8,000+ branches • Higher rates limiting growth</div>
+                </div>
+                <div class="player-card">
+                    <div class="player-rank">#3 PRIVATE LEADER</div>
+                    <div class="player-name">ICICI Bank</div>
+                    <div class="player-stats">
+                        <div class="player-stat-item">
+                            <span class="player-stat-value">₹4.93L Cr</span>
+                            <span class="player-stat-label">Portfolio</span>
+                        </div>
+                        <div class="player-stat-item">
+                            <span class="player-stat-value">12-13%</span>
+                            <span class="player-stat-label">Market Share</span>
+                        </div>
+                        <div class="player-stat-item">
+                            <span class="player-stat-value" style="color: var(--emerald-400);">+10%</span>
+                            <span class="player-stat-label">YoY Growth</span>
+                        </div>
+                    </div>
+                    <div class="player-note">iMobile 30M users • Strong digital but branch-reliant for home loans</div>
+                </div>
+                <div class="player-card">
+                    <div class="player-rank">#4 HFC LEADER</div>
+                    <div class="player-name">LIC Housing Finance</div>
+                    <div class="player-stats">
+                        <div class="player-stat-item">
+                            <span class="player-stat-value">₹3.08L Cr</span>
+                            <span class="player-stat-label">Portfolio</span>
+                        </div>
+                        <div class="player-stat-item">
+                            <span class="player-stat-value">8-9%</span>
+                            <span class="player-stat-label">Market Share</span>
+                        </div>
+                        <div class="player-stat-item">
+                            <span class="player-stat-value" style="color: var(--emerald-400);">+12%</span>
+                            <span class="player-stat-label">YoY Growth</span>
+                        </div>
+                    </div>
+                    <div class="player-note">Largest standalone HFC • Government backing • Wholesale funding</div>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <div class="insight-title">📊 Market Concentration</div>
+                <p class="insight-text">
+                    <strong>CR2 (Top-2): 46-47%</strong> — highly concentrated duopoly. <strong>CR5 (Top-5): 68-73%</strong>. 
+                    New entrants face HIGH barriers: Top-2 control nearly half the market, PSU banks have unassailable funding advantage.
+                </p>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="section">
+            <div class="section-label">Platform Aggregator Reality</div>
+            <h2 class="section-title">The Decade-Long Failure: Aggregator Scale Analysis</h2>
+
+            <div class="failure-grid">
+                <div class="failure-card">
+                    <div class="failure-name">Paisabazaar</div>
+                    <div class="failure-stats">
+                        <div class="failure-stat">
+                            <span class="failure-stat-label">Years Operating</span>
+                            <span class="failure-stat-value">11 years</span>
+                        </div>
+                        <div class="failure-stat">
+                            <span class="failure-stat-label">Home Loan Disbursals</span>
+                            <span class="failure-stat-value">₹1,800-2,200 Cr</span>
+                        </div>
+                        <div class="failure-stat">
+                            <span class="failure-stat-label">Market Share</span>
+                            <span class="failure-stat-value rose">0.20-0.24%</span>
+                        </div>
+                        <div class="failure-stat">
+                            <span class="failure-stat-label">Credit Revenue YoY</span>
+                            <span class="failure-stat-value rose">-22%</span>
+                        </div>
+                    </div>
+                    <div class="failure-verdict">Building 500-person offline force — admits digital-only failed</div>
+                </div>
+                <div class="failure-card">
+                    <div class="failure-name">BankBazaar</div>
+                    <div class="failure-stats">
+                        <div class="failure-stat">
+                            <span class="failure-stat-label">Years Operating</span>
+                            <span class="failure-stat-value">17 years</span>
+                        </div>
+                        <div class="failure-stat">
+                            <span class="failure-stat-label">Capital Raised</span>
+                            <span class="failure-stat-value">$132M</span>
+                        </div>
+                        <div class="failure-stat">
+                            <span class="failure-stat-label">Market Share</span>
+                            <span class="failure-stat-value rose">0.06-0.11%</span>
+                        </div>
+                        <div class="failure-stat">
+                            <span class="failure-stat-label">Home Loan Revenue</span>
+                            <span class="failure-stat-value rose">&lt;16%</span>
+                        </div>
+                    </div>
+                    <div class="failure-verdict">84% revenue from credit cards — home loans de-prioritized</div>
+                </div>
+                <div class="failure-card">
+                    <div class="failure-name">BASIC Home Loan</div>
+                    <div class="failure-stats">
+                        <div class="failure-stat">
+                            <span class="failure-stat-label">Years Operating</span>
+                            <span class="failure-stat-value">5 years</span>
+                        </div>
+                        <div class="failure-stat">
+                            <span class="failure-stat-label">Funding Raised</span>
+                            <span class="failure-stat-value">$19.3M</span>
+                        </div>
+                        <div class="failure-stat">
+                            <span class="failure-stat-label">Market Share</span>
+                            <span class="failure-stat-value rose">0.02-0.03%</span>
+                        </div>
+                        <div class="failure-stat">
+                            <span class="failure-stat-label">Strategic Pivot</span>
+                            <span class="failure-stat-value">HFC License</span>
+                        </div>
+                    </div>
+                    <div class="failure-verdict">Pursuing HFC license — becoming B2C lender</div>
+                </div>
+            </div>
+
+            <div class="comparison-box">
+                <div class="comparison-side">
+                    <div class="comparison-label">PolicyBazaar (Insurance)</div>
+                    <div class="comparison-value emerald">93.4%</div>
+                    <div class="comparison-desc">Online insurance market share</div>
+                </div>
+                <div class="comparison-vs">vs</div>
+                <div class="comparison-side">
+                    <div class="comparison-label">Paisabazaar (Home Loans)</div>
+                    <div class="comparison-value rose">&lt;0.5%</div>
+                    <div class="comparison-desc">Home loan market share</div>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <div class="insight-title">💡 Critical Insight: Same Company, Opposite Outcomes</div>
+                <p class="insight-text">
+                    <strong>PB Fintech</strong> owns both PolicyBazaar (93.4% insurance dominance) and Paisabazaar (&lt;0.5% home loan share). 
+                    Same management team, opposite outcomes. This proves <strong>product-model fit determines success</strong>, not execution quality.
+                </p>
+            </div>
+
+            <div class="cta-section">
+                <a href="homeloan-page3-economics.html" class="cta-btn primary">Economics Deep Dive →</a>
+                <a href="homeloan-page1-verdict.html" class="cta-btn secondary">← Back to Verdict</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-text">Indian Home Loan Market Intelligence • <strong>Market Structure</strong> • December 2025 • Page 2 of 5</p>
+    </footer>
+</body>
+</html>

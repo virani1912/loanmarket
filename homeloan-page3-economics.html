@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Economics | Indian Home Loan Market Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-900: #0a0f1c;
+            --navy-800: #111827;
+            --navy-700: #1e293b;
+            --navy-600: #334155;
+            --slate-400: #94a3b8;
+            --slate-300: #cbd5e1;
+            --white: #ffffff;
+            --cyan-500: #06b6d4;
+            --cyan-400: #22d3ee;
+            --emerald-500: #10b981;
+            --emerald-400: #34d399;
+            --amber-500: #f59e0b;
+            --amber-400: #fbbf24;
+            --rose-500: #f43f5e;
+            --rose-400: #fb7185;
+            --violet-400: #a78bfa;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--navy-900);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 15, 28, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 0.75rem 2rem;
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1rem; }
+        .nav-brand span { color: var(--emerald-400); }
+        .nav-tabs { display: flex; gap: 0.25rem; }
+
+        .nav-tab {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--slate-400);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .nav-tab:hover { color: var(--white); background: rgba(255, 255, 255, 0.05); }
+        .nav-tab.active { color: var(--emerald-400); background: rgba(16, 185, 129, 0.1); }
+
+        .nav-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--slate-400); }
+
+        .main { padding-top: 60px; }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(10, 15, 28, 0.98) 60%);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.15);
+            padding: 2rem 2rem;
+        }
+
+        .hero-inner { max-width: 1100px; margin: 0 auto; }
+
+        .hero-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--emerald-400);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-title .gradient {
+            background: linear-gradient(135deg, var(--emerald-400), var(--cyan-400));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle { font-size: 0.95rem; color: var(--slate-300); max-width: 700px; }
+
+        .section {
+            padding: 2rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--emerald-400);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.4rem;
+        }
+
+        .section-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-divider {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--navy-600), transparent);
+        }
+
+        /* Hero Metric */
+        .hero-metric {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 12px;
+            padding: 0.75rem 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .hero-metric-value {
+            font-family: 'Sora', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--emerald-400);
+        }
+
+        .hero-metric-label { font-size: 0.9rem; color: var(--slate-300); }
+
+        /* Economics Comparison */
+        .econ-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .econ-card {
+            background: var(--navy-800);
+            border: 1px solid var(--navy-600);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .econ-card.winner { border-color: var(--emerald-500); }
+        .econ-card.loser { border-color: var(--rose-500); }
+
+        .econ-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--navy-600);
+        }
+
+        .econ-card.winner .econ-header { background: rgba(16, 185, 129, 0.1); }
+        .econ-card.loser .econ-header { background: rgba(244, 63, 94, 0.1); }
+
+        .econ-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.25rem;
+        }
+
+        .econ-card.winner .econ-badge { color: var(--emerald-400); }
+        .econ-card.loser .econ-badge { color: var(--rose-400); }
+
+        .econ-title { font-family: 'Sora', sans-serif; font-size: 1.1rem; font-weight: 700; }
+
+        .econ-body { padding: 1.25rem; }
+
+        .econ-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--navy-700);
+            font-size: 0.85rem;
+        }
+
+        .econ-row:last-child { border-bottom: none; }
+
+        .econ-row-label { color: var(--slate-400); }
+        .econ-row-value { font-weight: 600; }
+        .econ-row-value.emerald { color: var(--emerald-400); }
+        .econ-row-value.rose { color: var(--rose-400); }
+
+        .econ-total {
+            background: var(--navy-700);
+            padding: 1rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .econ-total-label {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .econ-total-value {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .econ-card.winner .econ-total-value { color: var(--emerald-400); }
+        .econ-card.loser .econ-total-value { color: var(--rose-400); }
+
+        /* Comparison Table */
+        .compare-card {
+            background: var(--navy-800);
+            border: 1px solid var(--navy-600);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .compare-header {
+            padding: 1rem 1.25rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid var(--navy-600);
+        }
+
+        .compare-title { font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 600; }
+
+        .compare-table { width: 100%; border-collapse: collapse; }
+
+        .compare-table th {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            background: var(--navy-700);
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--slate-400);
+            text-transform: uppercase;
+        }
+
+        .compare-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--navy-700);
+            font-size: 0.85rem;
+        }
+
+        .compare-table tr:last-child td { border-bottom: none; }
+
+        .ratio-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .ratio-badge.high {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--emerald-400);
+        }
+
+        .ratio-badge.extreme {
+            background: rgba(244, 63, 94, 0.2);
+            color: var(--rose-400);
+        }
+
+        /* Funding Costs */
+        .funding-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .funding-card {
+            background: var(--navy-800);
+            border: 1px solid var(--navy-600);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .funding-card.psu { border-top: 3px solid var(--emerald-500); }
+        .funding-card.private { border-top: 3px solid var(--cyan-500); }
+        .funding-card.hfc { border-top: 3px solid var(--amber-500); }
+        .funding-card.nbfc { border-top: 3px solid var(--rose-500); }
+
+        .funding-type {
+            font-size: 0.8rem;
+            color: var(--slate-400);
+            margin-bottom: 0.5rem;
+        }
+
+        .funding-cost {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .funding-card.psu .funding-cost { color: var(--emerald-400); }
+        .funding-card.private .funding-cost { color: var(--cyan-400); }
+        .funding-card.hfc .funding-cost { color: var(--amber-400); }
+        .funding-card.nbfc .funding-cost { color: var(--rose-400); }
+
+        .funding-rate { font-size: 0.85rem; color: var(--slate-300); }
+        .funding-margin { font-size: 0.75rem; color: var(--slate-400); margin-top: 0.5rem; }
+
+        /* Why Boxes */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .why-card {
+            background: var(--navy-800);
+            border: 1px solid var(--navy-600);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .why-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+        .why-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .why-text { font-size: 0.85rem; color: var(--slate-400); }
+
+        .why-evidence {
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--navy-600);
+            font-size: 0.8rem;
+            color: var(--cyan-400);
+        }
+
+        /* Insight Box */
+        .insight-box {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-left: 4px solid var(--emerald-500);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .insight-box.warning {
+            background: rgba(244, 63, 94, 0.1);
+            border-color: rgba(244, 63, 94, 0.3);
+            border-left-color: var(--rose-500);
+        }
+
+        .insight-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--emerald-400);
+            margin-bottom: 0.5rem;
+        }
+
+        .insight-box.warning .insight-title { color: var(--rose-400); }
+
+        .insight-text { font-size: 0.9rem; color: var(--slate-300); }
+
+        .cta-section { display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; }
+
+        .cta-btn {
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .cta-btn.primary { background: var(--emerald-500); color: var(--navy-900); }
+        .cta-btn.primary:hover { background: var(--emerald-400); }
+        .cta-btn.secondary { background: var(--navy-700); color: var(--white); }
+        .cta-btn.secondary:hover { background: var(--navy-600); }
+
+        .footer {
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--navy-700);
+        }
+
+        .footer-text { font-size: 0.75rem; color: var(--slate-400); }
+
+        @media (max-width: 1024px) {
+            .econ-grid { grid-template-columns: 1fr; }
+            .funding-grid { grid-template-columns: repeat(2, 1fr); }
+            .why-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-tabs { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-inner">
+            <div class="nav-brand">Home Loan <span>Intelligence</span></div>
+            <div class="nav-tabs">
+                <a href="homeloan-page1-verdict.html" class="nav-tab">Verdict</a>
+                <a href="homeloan-page2-market.html" class="nav-tab">Market</a>
+                <a href="homeloan-page3-economics.html" class="nav-tab active">Economics</a>
+                <a href="homeloan-page4-regulatory.html" class="nav-tab">Regulatory</a>
+                <a href="homeloan-page5-strategy.html" class="nav-tab">Strategy</a>
+            </div>
+            <div class="nav-meta">December 2025 • Page 3/5</div>
+        </div>
+    </nav>
+
+    <main class="main">
+        <section class="hero">
+            <div class="hero-inner">
+                <div class="hero-label">Part II: Comparative Analysis</div>
+                <h1 class="hero-title">The <span class="gradient">20x Profitability Chasm</span></h1>
+                <p class="hero-subtitle">Why B2C direct models generate 20-30x profitability per customer compared to platform aggregators—and why this gap cannot be closed.</p>
+                <div class="hero-metric">
+                    <span class="hero-metric-value">27-68x</span>
+                    <span class="hero-metric-label">Lifetime Value Advantage<br>B2C vs Aggregators</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="section">
+            <div class="section-label">Lifetime Value Analysis</div>
+            <h2 class="section-title">₹50 Lakh Loan Economics Comparison</h2>
+
+            <div class="econ-grid">
+                <div class="econ-card winner">
+                    <div class="econ-header">
+                        <div class="econ-badge">✓ Winner Model</div>
+                        <div class="econ-title">B2C Direct Lender</div>
+                    </div>
+                    <div class="econ-body">
+                        <div class="econ-row">
+                            <span class="econ-row-label">Loan Principal</span>
+                            <span class="econ-row-value">₹50,00,000</span>
+                        </div>
+                        <div class="econ-row">
+                            <span class="econ-row-label">Interest Rate (Avg)</span>
+                            <span class="econ-row-value">8.0% p.a.</span>
+                        </div>
+                        <div class="econ-row">
+                            <span class="econ-row-label">Tenure</span>
+                            <span class="econ-row-value">20 years</span>
+                        </div>
+                        <div class="econ-row">
+                            <span class="econ-row-label">Net Interest Margin</span>
+                            <span class="econ-row-value emerald">3.5% p.a.</span>
+                        </div>
+                        <div class="econ-row">
+                            <span class="econ-row-label">Lifetime NIM Capture</span>
+                            <span class="econ-row-value emerald">₹35,00,000</span>
+                        </div>
+                        <div class="econ-row">
+                            <span class="econ-row-label">Less: NPAs/Defaults</span>
+                            <span class="econ-row-value">-₹25,000</span>
+                        </div>
+                        <div class="econ-row">
+                            <span class="econ-row-label">Less: Operating Costs</span>
+                            <span class="econ-row-value">-₹7,50,000</span>
+                        </div>
+                    </div>
+                    <div class="econ-total">
+                        <span class="econ-total-label">Net Lifetime Value</span>
+                        <span class="econ-total-value">₹27,25,000</span>
+                    </div>
+                </div>
+
+                <div class="econ-card loser">
+                    <div class="econ-header">
+                        <div class="econ-badge">✗ Failing Model</div>
+                        <div class="econ-title">B2B2C Aggregator</div>
+                    </div>
+                    <div class="econ-body">
+                        <div class="econ-row">
+                            <span class="econ-row-label">Loan Principal</span>
+                            <span class="econ-row-value">₹50,00,000</span>
+                        </div>
+                        <div class="econ-row">
+                            <span class="econ-row-label">Commission Rate (Pre-Nov)</span>
+                            <span class="econ-row-value">0.8% one-time</span>
+                        </div>
+                        <div class="econ-row">
+                            <span class="econ-row-label">One-Time Commission</span>
+                            <span class="econ-row-value rose">₹40,000</span>
+                        </div>
+                        <div class="econ-row">
+                            <span class="econ-row-label">Post-Neutral Display Rate</span>
+                            <span class="econ-row-value rose">0.2%</span>
+                        </div>
+                        <div class="econ-row">
+                            <span class="econ-row-label">Current Commission</span>
+                            <span class="econ-row-value rose">₹10,000</span>
+                        </div>
+                        <div class="econ-row">
+                            <span class="econ-row-label">Recurring Revenue</span>
+                            <span class="econ-row-value rose">₹0</span>
+                        </div>
+                        <div class="econ-row">
+                            <span class="econ-row-label">Customer Ownership</span>
+                            <span class="econ-row-value rose">Lost at disbursal</span>
+                        </div>
+                    </div>
+                    <div class="econ-total">
+                        <span class="econ-total-label">Net Lifetime Value</span>
+                        <span class="econ-total-value">₹10-40,000</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="compare-card">
+                <div class="compare-header">
+                    <span class="compare-title">Comparative Profitability Summary</span>
+                </div>
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>B2C Direct</th>
+                            <th>B2B2C Aggregator</th>
+                            <th>Ratio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lifetime Value per Loan</td>
+                            <td style="color: var(--emerald-400);">₹27,25,000</td>
+                            <td style="color: var(--rose-400);">₹10,000-40,000</td>
+                            <td><span class="ratio-badge extreme">27-68x</span></td>
+                        </tr>
+                        <tr>
+                            <td>Revenue Model</td>
+                            <td>Recurring over 20 years</td>
+                            <td>One-time at disbursal</td>
+                            <td><span class="ratio-badge extreme">Infinite</span></td>
+                        </tr>
+                        <tr>
+                            <td>Customer Ownership</td>
+                            <td>Full (cross-sell, refinance)</td>
+                            <td>None (immediate loss)</td>
+                            <td><span class="ratio-badge extreme">N/A</span></td>
+                        </tr>
+                        <tr>
+                            <td>Current Market Share</td>
+                            <td>74-81%</td>
+                            <td>&lt;1%</td>
+                            <td><span class="ratio-badge high">74-162x</span></td>
+                        </tr>
+                        <tr>
+                            <td>Total Revenue Advantage</td>
+                            <td colspan="2">Higher volumes × Higher margins</td>
+                            <td><span class="ratio-badge extreme">2,000-11,000x</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="section">
+            <div class="section-label">Funding Cost Moat</div>
+            <h2 class="section-title">Permanent, Unassailable Advantage by Lender Type</h2>
+
+            <div class="funding-grid">
+                <div class="funding-card psu">
+                    <div class="funding-type">PSU Banks</div>
+                    <div class="funding-cost">4-5%</div>
+                    <div class="funding-rate">Lending: 7.35-7.50%</div>
+                    <div class="funding-margin">Margin: 2.5-3.5%</div>
+                </div>
+                <div class="funding-card private">
+                    <div class="funding-type">Private Banks</div>
+                    <div class="funding-cost">5-6%</div>
+                    <div class="funding-rate">Lending: 7.90-8.35%</div>
+                    <div class="funding-margin">Margin: 2.0-3.0%</div>
+                </div>
+                <div class="funding-card hfc">
+                    <div class="funding-type">Large HFCs</div>
+                    <div class="funding-cost">7-8%</div>
+                    <div class="funding-rate">Lending: 8.50-9.00%</div>
+                    <div class="funding-margin">Margin: 1.5-2.0%</div>
+                </div>
+                <div class="funding-card nbfc">
+                    <div class="funding-type">Small NBFCs</div>
+                    <div class="funding-cost">8-10%</div>
+                    <div class="funding-rate">Lending: 9.00-10.50%</div>
+                    <div class="funding-margin">Margin: 1.0-2.0%</div>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <div class="insight-title">🏦 Why PSU Banks Win on Price</div>
+                <p class="insight-text">
+                    PSU banks enjoy <strong>55-105 bps pricing advantage</strong> over private banks and <strong>150-315 bps</strong> over HFCs.
+                    This gap is structural (deposit franchise privilege) and cannot be replicated by new entrants. 
+                    Aggregators cannot compete on price—they don't set rates.
+                </p>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="section">
+            <div class="section-label">Structural Moats</div>
+            <h2 class="section-title">Why B2C Wins: Three Unassailable Advantages</h2>
+
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">💰</div>
+                    <div class="why-title">Funding Cost Advantage</div>
+                    <div class="why-text">PSU banks access 4-5% deposit funding, enabling 7.35% lending rates. Aggregators cannot control or influence pricing.</div>
+                    <div class="why-evidence">Evidence: PSU share 34% → 50% in 3.5 years via pricing power</div>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🏠</div>
+                    <div class="why-title">Offline Execution Required</div>
+                    <div class="why-text">80% of process digitizable, but critical 20% (property inspection, legal verification) inherently offline.</div>
+                    <div class="why-evidence">Evidence: Paisabazaar building 500-person field force—admits pure digital failed</div>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🤝</div>
+                    <div class="why-title">Trust Hierarchy</div>
+                    <div class="why-text">₹26.5L commitment over 15-30 years requires relationship trust. Banks have 21% loyalty from "recognized brand."</div>
+                    <div class="why-evidence">Evidence: Aggregators suffer spam/fraud reputation crisis (500+ call complaints)</div>
+                </div>
+            </div>
+
+            <div class="insight-box warning">
+                <div class="insight-title">⚠️ Why Aggregators Cannot Close the Gap</div>
+                <p class="insight-text">
+                    To achieve equal profitability, aggregators earning ₹40K/loan need <strong>67.5x more volume</strong> than banks earning ₹27L/loan.
+                    But aggregators have &lt;1% share. Even at 5% share, banks at 75% share still earn <strong>405x more total revenue</strong>.
+                    Revenue model eliminated (Nov 1), margins compressed, volumes impossible to scale.
+                </p>
+            </div>
+
+            <div class="cta-section">
+                <a href="homeloan-page4-regulatory.html" class="cta-btn primary">Regulatory Inflection →</a>
+                <a href="homeloan-page2-market.html" class="cta-btn secondary">← Market Structure</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-text">Indian Home Loan Market Intelligence • <strong>Economics Analysis</strong> • December 2025 • Page 3 of 5</p>
+    </footer>
+</body>
+</html>
